@@ -9,10 +9,8 @@ const Hero = () => {
         <div className="hero__content">
           <span className="hero__label">{hero.label}</span>
           <h1 className="hero__title">
-            {hero.title.split(' ').map((word, i) => (
-              i === 0 ? <span key={i}>{word}<br /></span> : word + ' '
-            ))}
-            <span className="hero__title-accent">{hero.titleAccent}</span>
+            {hero.title}
+            <span className="hero__title-accent"> {hero.titleAccent}</span>
           </h1>
           <p className="hero__desc">{hero.description}</p>
           <div className="hero__actions">

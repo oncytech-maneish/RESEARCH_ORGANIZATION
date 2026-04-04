@@ -10,7 +10,7 @@ const colorMap = {
 
 const ScopeOfServices = () => {
   return (
-    <section className="scope section">
+    <section id="services" className="scope section">
       <div className="container">
         <div className="scope__header">
           <span className="section-label">{scopeOfServices.label}</span>

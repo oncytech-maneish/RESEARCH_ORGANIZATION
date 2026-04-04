@@ -136,19 +136,19 @@
 /* ===== MOBILE MENU ===== */
 .navbar__mobile {
   display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
   flex-direction: column;
   background: var(--white);
   border-top: 1px solid var(--border);
-  padding: 16px 24px 24px;
-  gap: 4px;
+  padding: 0;
+  gap: 0;
   box-shadow: 0 8px 30px rgba(0,0,0,0.08);
   max-height: 0;
   overflow: hidden;
-  transition: max-height 0.3s ease;
-}
-
-.navbar__mobile--open {
-  max-height: 400px;
+  transition: max-height 0.3s ease, padding 0.3s ease;
 }
 
 .navbar__mobile-link {
@@ -178,5 +178,13 @@
   .navbar__links,
   .navbar__cta { display: none; }
   .navbar__hamburger { display: flex; }
-  .navbar__mobile { display: flex; }
+  .navbar__mobile {
+    display: flex;
+    max-height: 0;
+    overflow: hidden;
+  }
+  .navbar__mobile--open {
+    max-height: 400px;
+    padding: 16px 24px 24px;
+  }
 }
