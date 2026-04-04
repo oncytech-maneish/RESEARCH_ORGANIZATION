@@ -9,25 +9,63 @@ const ContactLayout = () => {
   }, {});
 
   const [form, setForm] = useState(initialFormState);
-  const [submitted, setSubmitted] = useState(false);
-  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState('');
+  const [showMap, setShowMap] = useState(false);
 
   const handleChange = (e) => {
     setForm(prev => ({ ...prev, [e.target.name]: e.target.value }));
+    setError('');
+  };
+
+  const buildBody = () => {
+    return `Hello,
+I am ${form.fullName}${form.organisation ? ` from ${form.organisation}` : ''}.
+${form.message}${form.phone ? `\nMy contact no is ${form.phone}` : ''}`;
+  };
+
+  const getGmailLink = () => {
+    const recipient = organization.email;
+    const subject = form.subject;
+    const body = buildBody();
+    return `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(recipient)}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  };
+
+  const validateForm = () => {
+    if (!form.fullName.trim()) {
+      setError('Please enter your full name');
+      return false;
+    }
+    const emailRegex = /^[^\s@]+@gmail\.com$/;
+    if (!form.email.trim() || !emailRegex.test(form.email.toLowerCase())) {
+      setError('Please enter a valid Gmail address');
+      return false;
+    }
+    if (!form.subject.trim()) {
+      setError('Please enter a subject');
+      return false;
+    }
+    if (!form.message.trim()) {
+      setError('Please enter your message');
+      return false;
+    }
+    return true;
   };
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    setLoading(true);
-    setTimeout(() => {
-      setLoading(false);
-      setSubmitted(true);
-    }, 1200);
+    if (validateForm()) {
+      window.open(getGmailLink(), '_blank');
+    }
   };
 
-  const resetForm = () => {
-    setSubmitted(false);
-    setForm(initialFormState);
+  const getMapUrl = () => {
+    const address = encodeURIComponent(organization.registeredOffice);
+    return `https://maps.google.com/maps?q=${address}&z=15&output=embed`;
+  };
+
+  const getOpenMapsUrl = () => {
+    const address = encodeURIComponent(organization.registeredOffice);
+    return `https://www.google.com/maps/search/?api=1&query=${address}`;
   };
 
   const contactDetails = [
@@ -39,6 +77,7 @@ const ContactLayout = () => {
         </svg>
       ),
       label: 'Registered Office',
+      isAddress: true,
       lines: [organization.registeredOffice],
     },
     {
@@ -49,7 +88,6 @@ const ContactLayout = () => {
       ),
       label: 'Phone',
       lines: [organization.phone],
-      link: `tel:+91${organization.phone.replace(/\s/g, '')}`,
     },
     {
       icon: (
@@ -58,8 +96,8 @@ const ContactLayout = () => {
         </svg>
       ),
       label: 'Email',
+      link: `https://mail.google.com/mail/?view=cm&fs=1&to=${organization.email}`,
       lines: [organization.email],
-      link: `mailto:${organization.email}`,
     },
   ];
 
@@ -81,6 +119,8 @@ const ContactLayout = () => {
                   <span className="contact-info__label">{d.label}</span>
                   {d.link ? (
                     <a href={d.link} className="contact-info__val contact-info__val--link">{d.lines[0]}</a>
+                  ) : d.isAddress ? (
+                    <button className="contact-info__address-btn" onClick={() => setShowMap(true)}>{d.lines[0]}</button>
                   ) : (
                     d.lines.map((l, j) => (
                       <span className="contact-info__val" key={j}>{l}</span>
@@ -103,129 +143,150 @@ const ContactLayout = () => {
         <div className="contact-form-wrap">
           <h3 className="contact-form-wrap__title">{contact.form.title}</h3>
 
-          {submitted ? (
-            <div className="contact-form__success">
-              <div className="contact-form__success-icon">✅</div>
-              <h4>{contact.form.successTitle}</h4>
-              <p>{contact.form.successMessage}</p>
-              <button className="btn btn-primary" onClick={resetForm}>
-                {contact.form.ctaAnother}
-              </button>
-            </div>
-          ) : (
-            <form className="contact-form" onSubmit={handleSubmit} noValidate>
-              <div className="contact-form__row">
-                <div className="contact-form__field">
-                  <label className="contact-form__label">
-                    {contact.form.fields.fullName.label} {contact.form.fields.fullName.required && <span>*</span>}
-                  </label>
-                  <input
-                    id="fullName"
-                    type="text"
-                    name="fullName"
-                    className="contact-form__input"
-                    placeholder={contact.form.fields.fullName.placeholder}
-                    value={form.fullName}
-                    onChange={handleChange}
-                    required={contact.form.fields.fullName.required}
-                  />
-                </div>
-                <div className="contact-form__field">
-                  <label className="contact-form__label">
-                    {contact.form.fields.organisation.label}
-                  </label>
-                  <input
-                    id="organisation"
-                    type="text"
-                    name="organisation"
-                    className="contact-form__input"
-                    placeholder={contact.form.fields.organisation.placeholder}
-                    value={form.organisation}
-                    onChange={handleChange}
-                  />
-                </div>
-              </div>
-
-              <div className="contact-form__row">
-                <div className="contact-form__field">
-                  <label className="contact-form__label">
-                    {contact.form.fields.email.label} {contact.form.fields.email.required && <span>*</span>}
-                  </label>
-                  <input
-                    id="email"
-                    type="email"
-                    name="email"
-                    className="contact-form__input"
-                    placeholder={contact.form.fields.email.placeholder}
-                    value={form.email}
-                    onChange={handleChange}
-                    required={contact.form.fields.email.required}
-                  />
-                </div>
-                <div className="contact-form__field">
-                  <label className="contact-form__label">
-                    {contact.form.fields.phone.label}
-                  </label>
-                  <input
-                    id="phone"
-                    type="tel"
-                    name="phone"
-                    className="contact-form__input"
-                    placeholder={contact.form.fields.phone.placeholder}
-                    value={form.phone}
-                    onChange={handleChange}
-                  />
-                </div>
-              </div>
-
+          <form className="contact-form" onSubmit={handleSubmit} noValidate>
+            {error && <div className="contact-form__error">{error}</div>}
+            
+            <div className="contact-form__row">
               <div className="contact-form__field">
                 <label className="contact-form__label">
-                  {contact.form.fields.subject.label} {contact.form.fields.subject.required && <span>*</span>}
+                  {contact.form.fields.fullName.label} {contact.form.fields.fullName.required && <span>*</span>}
                 </label>
                 <input
-                  id="subject"
+                  id="fullName"
                   type="text"
-                  name="subject"
+                  name="fullName"
                   className="contact-form__input"
-                  placeholder={contact.form.fields.subject.placeholder}
-                  value={form.subject}
+                  placeholder={contact.form.fields.fullName.placeholder}
+                  value={form.fullName}
                   onChange={handleChange}
-                  required={contact.form.fields.subject.required}
+                  required={contact.form.fields.fullName.required}
                 />
               </div>
-
               <div className="contact-form__field">
                 <label className="contact-form__label">
-                  {contact.form.fields.message.label} {contact.form.fields.message.required && <span>*</span>}
+                  {contact.form.fields.organisation.label}
                 </label>
-                <textarea
-                  id="message"
-                  name="message"
-                  className="contact-form__textarea"
-                  placeholder={contact.form.fields.message.placeholder}
-                  rows={contact.form.fields.message.rows}
-                  value={form.message}
+                <input
+                  id="organisation"
+                  type="text"
+                  name="organisation"
+                  className="contact-form__input"
+                  placeholder={contact.form.fields.organisation.placeholder}
+                  value={form.organisation}
                   onChange={handleChange}
-                  required={contact.form.fields.message.required}
                 />
               </div>
+            </div>
 
-              <button type="submit" id="submit-contact" className={`btn btn-primary contact-form__submit ${loading ? 'loading' : ''}`} disabled={loading}>
-                {loading ? (
-                  <><span className="contact-form__spinner" /> {contact.form.sendingButton}</>
-                ) : (
-                  <>
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
-                      <path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-                    </svg>
-                    {contact.form.submitButton}
-                  </>
-                )}
-              </button>
-            </form>
-          )}
+            <div className="contact-form__row">
+              <div className="contact-form__field">
+                <label className="contact-form__label">
+                  {contact.form.fields.email.label} {contact.form.fields.email.required && <span>*</span>}
+                </label>
+                <input
+                  id="email"
+                  type="email"
+                  name="email"
+                  className="contact-form__input"
+                  placeholder={contact.form.fields.email.placeholder}
+                  value={form.email}
+                  onChange={handleChange}
+                  required={contact.form.fields.email.required}
+                />
+              </div>
+              <div className="contact-form__field">
+                <label className="contact-form__label">
+                  {contact.form.fields.phone.label}
+                </label>
+                <input
+                  id="phone"
+                  type="tel"
+                  name="phone"
+                  className="contact-form__input"
+                  placeholder={contact.form.fields.phone.placeholder}
+                  value={form.phone}
+                  onChange={handleChange}
+                />
+              </div>
+            </div>
+
+            <div className="contact-form__field">
+              <label className="contact-form__label">
+                {contact.form.fields.subject.label} {contact.form.fields.subject.required && <span>*</span>}
+              </label>
+              <input
+                id="subject"
+                type="text"
+                name="subject"
+                className="contact-form__input"
+                placeholder={contact.form.fields.subject.placeholder}
+                value={form.subject}
+                onChange={handleChange}
+                required={contact.form.fields.subject.required}
+              />
+            </div>
+
+            <div className="contact-form__field">
+              <label className="contact-form__label">
+                {contact.form.fields.message.label} {contact.form.fields.message.required && <span>*</span>}
+              </label>
+              <textarea
+                id="message"
+                name="message"
+                className="contact-form__textarea"
+                placeholder={contact.form.fields.message.placeholder}
+                rows={contact.form.fields.message.rows}
+                value={form.message}
+                onChange={handleChange}
+                required={contact.form.fields.message.required}
+              />
+            </div>
+
+            <button type="submit" id="submit-contact" className="btn btn-primary contact-form__submit">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                <path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+              </svg>
+              {contact.form.submitButton}
+            </button>
+          </form>
         </div>
       </div>
+
+      {/* Map Drawer */}
+      {showMap && (
+        <div className="map-drawer-overlay" onClick={() => setShowMap(false)}>
+          <div className="map-drawer" onClick={(e) => e.stopPropagation()}>
+            <div className="map-drawer__header">
+              <div>
+                <h3>Registered Office</h3>
+                <p>{organization.registeredOffice}</p>
+              </div>
+              <button className="map-drawer__close" onClick={() => setShowMap(false)}>
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                  <path d="M18 6L6 18M6 6l12 12" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/>
+                </svg>
+              </button>
+            </div>
+            <div className="map-drawer__content">
+              <iframe
+                src={getMapUrl()}
+                title="Office Location"
+                width="100%"
+                height="100%"
+                style={{ border: 0 }}
+                allowFullScreen
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+              />
+            </div>
+            <div className="map-drawer__footer">
+              <a href={getOpenMapsUrl()} className="btn btn-primary">
+                Open in Maps
+              </a>
+            </div>
+          </div>
+        </div>
+      )}
     </section>
   );
 };

@@ -5,8 +5,8 @@ export const organization = {
   founded: 1988,
   headquarters: 'New Delhi',
   registeredOffice: 'Coral-B 711, Shalimar City Ghaziabad',
-  email: 'eswro2025@gmail.com',
-  phone: '9871298762',
+  email: 'maneishbisht7342@gmail.com',
+  phone: '7302843429',
   statesCovered: 8,
 };
 
@@ -203,7 +203,7 @@ export const contact = {
     fields: {
       fullName: { label: 'Full Name', type: 'text', name: 'fullName', placeholder: 'Your full name', required: true },
       organisation: { label: 'Organisation', type: 'text', name: 'organisation', placeholder: 'Your organisation', required: false },
-      email: { label: 'Email Address', type: 'email', name: 'email', placeholder: 'you@example.com', required: true },
+      email: { label: 'Gmail Address', type: 'email', name: 'email', placeholder: 'yourname@gmail.com', required: true },
       phone: { label: 'Phone Number', type: 'tel', name: 'phone', placeholder: '+91 00000 00000', required: false },
       subject: { label: 'Subject', type: 'text', name: 'subject', placeholder: 'How can we help you?', required: true },
       message: { label: 'Message', name: 'message', placeholder: 'Tell us about your project or inquiry...', rows: 5, required: true },
