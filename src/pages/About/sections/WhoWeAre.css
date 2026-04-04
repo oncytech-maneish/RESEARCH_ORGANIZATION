@@ -1,0 +1,59 @@
+.who-we-are {}
+
+.who-we-are__inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 72px;
+  align-items: center;
+}
+
+.who-we-are__content {}
+
+.who-we-are__text {
+  font-size: 15.5px;
+  color: var(--text-secondary);
+  line-height: 1.75;
+  margin-bottom: 20px;
+}
+
+.who-we-are__text strong {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.who-we-are__actions {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-top: 36px;
+}
+
+.btn-sm {
+  padding: 10px 22px;
+  font-size: 13.5px;
+}
+
+/* Visual */
+.who-we-are__visual {}
+
+.who-we-are__img-wrap {
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-lg);
+}
+
+.who-we-are__img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+@media (max-width: 900px) {
+  .who-we-are__inner {
+    grid-template-columns: 1fr;
+    gap: 48px;
+  }
+  .who-we-are__img-wrap {
+    margin-bottom: 20px;
+  }
+}

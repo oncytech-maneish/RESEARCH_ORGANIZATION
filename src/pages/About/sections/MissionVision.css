@@ -1,0 +1,47 @@
+.mission-vision {
+  background: var(--off-white);
+  border-top: 1px solid var(--border);
+}
+
+.mission-vision__grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+}
+
+.mission-vision__card {
+  padding: 40px 36px;
+  transition: var(--transition);
+}
+
+.mission-vision__card:nth-child(1):hover {
+  border-left-color: var(--accent);
+}
+.mission-vision__card:nth-child(2):hover {
+  border-left-color: var(--primary);
+}
+
+.mission-vision__icon {
+  font-size: 28px;
+  display: block;
+  margin-bottom: 20px;
+}
+
+.mission-vision__title {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--primary);
+  margin-bottom: 16px;
+}
+
+.mission-vision__text {
+  font-size: 15px;
+  color: var(--text-secondary);
+  line-height: 1.75;
+}
+
+@media (max-width: 768px) {
+  .mission-vision__grid {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,60 @@
+.presence {
+  background: var(--off-white);
+  border-top: 1px solid var(--border);
+}
+
+.presence__header {
+  text-align: center;
+  margin-bottom: 52px;
+}
+
+.presence__title {
+  margin-bottom: 16px;
+}
+
+.presence__accent {
+  color: var(--accent);
+}
+
+.presence__subtitle {
+  margin: 0 auto;
+  max-width: 520px;
+  font-size: 16px;
+}
+
+.presence__states {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+}
+
+.presence__state {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 8px 18px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  transition: var(--transition);
+  cursor: default;
+}
+
+.presence__state:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: rgba(37, 99, 235, 0.04);
+  transform: translateY(-1px);
+}
+
+.presence__state-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  flex-shrink: 0;
+}
